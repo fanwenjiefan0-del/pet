@@ -462,9 +462,29 @@ section {
 }
 
 .reviews {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  position: relative;
+  margin-inline: calc((100vw - min(1180px, calc(100vw - 32px))) / -2);
+  padding: 8px 0 16px;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
+
+.review-track {
+  display: flex;
+  width: max-content;
   gap: 18px;
+  animation: review-marquee 42s linear infinite;
+  will-change: transform;
+}
+
+.reviews:hover .review-track {
+  animation-play-state: paused;
 }
 
 .review-system {
@@ -513,10 +533,15 @@ section {
 }
 
 .quote {
+  flex: 0 0 clamp(280px, 31vw, 380px);
+  min-height: 236px;
+  display: flex;
+  flex-direction: column;
   padding: 26px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--white);
+  box-shadow: 0 16px 34px rgba(23, 50, 58, 0.08);
 }
 
 .rating-row {
@@ -536,9 +561,31 @@ section {
   line-height: 1;
 }
 
-.quote b {
+.review-meta {
+  display: grid;
+  gap: 2px;
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.review-meta b {
   display: block;
-  margin-top: 18px;
+}
+
+.review-meta span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+@keyframes review-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(-50% - 9px));
+  }
 }
 
 .booking {
@@ -930,6 +977,11 @@ footer b {
     flex-basis: min(86vw, 380px);
   }
 
+  .quote {
+    flex-basis: min(82vw, 340px);
+    min-height: 260px;
+  }
+
   .section-head,
   footer .wrap {
     align-items: flex-start;
@@ -959,5 +1011,18 @@ footer b {
   .pet-type-badge {
     top: 14px;
     right: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-track {
+    animation: none;
+    transform: none;
+  }
+
+  .reviews {
+    overflow-x: auto;
+    mask-image: none;
+    scrollbar-width: thin;
   }
 }

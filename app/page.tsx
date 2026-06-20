@@ -97,17 +97,50 @@ const reviews = [
   {
     text: "我家狗狗很怕吹风，护理师一直分段安抚，洗完毛很蓬松，状态也很放松。",
     name: "柚子主人",
+    detail: "小型犬基础洗护",
     rating: 5,
   },
   {
     text: "价格提前说清楚，打结部位也会先确认能不能剪。猫咪回来没有应激。",
     name: "豆包主人",
+    detail: "猫咪低压护理",
     rating: 5,
   },
   {
     text: "店里干净，没有很重的香味。脚底毛修得很细，走路不打滑了。",
     name: "奶茶主人",
+    detail: "局部清洁",
     rating: 4,
+  },
+  {
+    text: "第一次带它来美容台，原本有点紧张，护理师会先让它闻闻工具，整个过程很有耐心。",
+    name: "奥利奥主人",
+    detail: "全套美容",
+    rating: 5,
+  },
+  {
+    text: "洗护前会检查耳朵和皮肤，结束后还提醒我最近换季要多梳毛，细节很贴心。",
+    name: "团子主人",
+    detail: "皮毛养护",
+    rating: 5,
+  },
+  {
+    text: "家里两只一起送来，时间安排得很稳，接回去身上清爽但不刺鼻。",
+    name: "布丁主人",
+    detail: "双宠洗护",
+    rating: 5,
+  },
+  {
+    text: "之前在别处剃得太短，这次会先沟通想保留的长度，修完自然很多。",
+    name: "糯米主人",
+    detail: "造型修剪",
+    rating: 5,
+  },
+  {
+    text: "预约后到店不用久等，洗完还拍了护理前后对比，能看出浮毛清理得很干净。",
+    name: "可乐主人",
+    detail: "换季浮毛护理",
+    rating: 5,
   },
 ];
 
@@ -335,20 +368,29 @@ export default function Home() {
                 ))}
               </div>
             </div>
-            <div className="reviews">
-              {reviews.map((review) => (
-                <article className="quote" key={review.name}>
-                  <div className="rating-row" aria-label={`${review.rating} 星评价`}>
-                    <span className="stars" aria-hidden="true">
-                      {"★".repeat(review.rating)}
-                      {"☆".repeat(5 - review.rating)}
-                    </span>
-                    <span>{review.rating}.0</span>
-                  </div>
-                  <p>{review.text}</p>
-                  <b>{review.name}</b>
-                </article>
-              ))}
+            <div className="reviews" aria-label="客户评价轮播">
+              <div className="review-track">
+                {[...reviews, ...reviews].map((review, index) => (
+                  <article
+                    className="quote"
+                    key={`${review.name}-${index}`}
+                    aria-hidden={index >= reviews.length}
+                  >
+                    <div className="rating-row" aria-label={`${review.rating} 星评价`}>
+                      <span className="stars" aria-hidden="true">
+                        {"★".repeat(review.rating)}
+                        {"☆".repeat(5 - review.rating)}
+                      </span>
+                      <span>{review.rating}.0</span>
+                    </div>
+                    <p>{review.text}</p>
+                    <div className="review-meta">
+                      <b>{review.name}</b>
+                      <span>{review.detail}</span>
+                    </div>
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
         </section>
