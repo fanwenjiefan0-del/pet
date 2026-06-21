@@ -42,3 +42,6 @@ Thumbs.db
 # Local Codex/agent state
 .agents/
 .codex/
+
+# Local SSH keys
+.github_pet_ed25519*
