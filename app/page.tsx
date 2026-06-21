@@ -4,8 +4,8 @@ import { FormEvent, useState } from "react";
 
 const services = [
   {
-    icon: "洗",
-    title: "温和洗浴",
+    icon: "浴",
+    title: "温和洗护",
     text: "使用低刺激洗护产品，包含梳毛、清洁、吹干和基础香氛护理。",
   },
   {
@@ -51,14 +51,14 @@ const plans = [
     title: "基础洗护",
     amount: "¥88",
     featured: false,
-    items: ["基础洗浴吹干", "耳眼清洁", "脚底毛与指甲护理"],
+    items: ["基础洗澡吹干", "耳眼清洁", "脚底毛与指甲护理"],
     action: "预约基础洗护",
   },
   {
     title: "全套美容",
     amount: "¥168",
     featured: true,
-    items: ["洗浴吹干与开结梳理", "全身造型修剪", "基础局部护理全包含"],
+    items: ["洗澡吹干与开结梳理", "全身造型修剪", "基础局部护理全包含"],
     action: "预约热门套餐",
   },
   {
@@ -113,7 +113,7 @@ const reviews = [
     rating: 4,
   },
   {
-    text: "第一次带它来美容台，原本有点紧张，护理师会先让它闻闻工具，整个过程很有耐心。",
+    text: "第一次带它来美容，原本有点紧张，护理师会先让它闻闻工具，整个过程很有耐心。",
     name: "奥利奥主人",
     detail: "全套美容",
     rating: 5,
@@ -131,7 +131,7 @@ const reviews = [
     rating: 5,
   },
   {
-    text: "之前在别处剃得太短，这次会先沟通想保留的长度，修完自然很多。",
+    text: "之前在别处剪得太短，这次会先沟通想保留的长度，修完自然很多。",
     name: "糯米主人",
     detail: "造型修剪",
     rating: 5,
@@ -157,6 +157,10 @@ const ratingBreakdown = [
   { label: "店内环境", score: 5 },
   { label: "价格透明", score: 4 },
 ];
+
+function renderStars(score: number) {
+  return "★".repeat(score) + "☆".repeat(5 - score);
+}
 
 export default function Home() {
   const [bookingStatus, setBookingStatus] = useState("");
@@ -205,7 +209,8 @@ export default function Home() {
               <span className="eyebrow">社区宠物洗护与护理</span>
               <h1>把每一次洗护，做成宠物安心的日常</h1>
               <p>
-                萌爪洗护提供犬猫洗澡、修剪、护理和皮毛养护服务。全程一宠一消毒，温和产品，透明报价，让宠物干净舒服，也让主人放心。
+                萌爪洗护提供犬猫洗澡、修剪、护理和皮毛养护服务。全程一宠一消毒，温和产品，
+                透明报价，让宠物干净舒服，也让主人放心。
               </p>
               <div className="hero-actions">
                 <a className="btn" href="#booking">
@@ -361,8 +366,7 @@ export default function Home() {
                   <div className="rating-metric" key={item.label}>
                     <span>{item.label}</span>
                     <span className="stars" aria-hidden="true">
-                      {"★".repeat(item.score)}
-                      {"☆".repeat(5 - item.score)}
+                      {renderStars(item.score)}
                     </span>
                   </div>
                 ))}
@@ -378,8 +382,7 @@ export default function Home() {
                   >
                     <div className="rating-row" aria-label={`${review.rating} 星评价`}>
                       <span className="stars" aria-hidden="true">
-                        {"★".repeat(review.rating)}
-                        {"☆".repeat(5 - review.rating)}
+                        {renderStars(review.rating)}
                       </span>
                       <span>{review.rating}.0</span>
                     </div>
@@ -407,21 +410,25 @@ export default function Home() {
               <div className="store-card">
                 <span className="store-card-label">店铺地址</span>
                 <div className="store-map" aria-label={`${storeInfo.name} 位置示意地图`}>
-                  <div className="map-road main-road" aria-hidden="true" />
-                  <div className="map-road side-road" aria-hidden="true" />
-                  <div className="map-road cross-road" aria-hidden="true" />
-                  <span className="map-label park">阳光公园</span>
-                  <span className="map-label metro">地铁口</span>
-                  <span className="map-label parking">临停点</span>
+                  <img
+                    className="store-map-image"
+                    src="/assets/store-map-app-view.png"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  <span className="map-name-mask" aria-hidden="true" />
+                  <span className="map-shop-name">萌爪宠物店</span>
                   <div className="shop-pin">
-                    <div className="shop-icon" aria-hidden="true">
-                      <span className="shop-roof" />
-                      <span className="shop-face">
-                        <span className="shop-awning" />
-                        <span className="shop-paw">爪</span>
+                    <div className="pet-marker" aria-hidden="true">
+                      <span className="pet-ear left" />
+                      <span className="pet-ear right" />
+                      <span className="pet-face">
+                        <span className="pet-eye left" />
+                        <span className="pet-eye right" />
+                        <span className="pet-nose" />
                       </span>
                     </div>
-                    <b>萌爪洗护</b>
+                    <b>萌爪宠物店</b>
                   </div>
                 </div>
                 <div className="store-address">
@@ -430,7 +437,9 @@ export default function Home() {
                   <span>{storeInfo.area}</span>
                 </div>
                 <div className="store-rating" aria-label={`店铺综合评分 ${storeInfo.score} 星`}>
-                  <span className="stars" aria-hidden="true">★★★★★</span>
+                  <span className="stars" aria-hidden="true">
+                    ★★★★★
+                  </span>
                   <b>{storeInfo.score}</b>
                   <span>{storeInfo.reviewCount} 条评价</span>
                 </div>

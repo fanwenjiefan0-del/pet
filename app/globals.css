@@ -589,9 +589,10 @@ section {
 }
 
 .booking {
+  width: min(900px, calc(100% - 32px));
   display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
-  gap: 36px;
+  grid-template-columns: 1fr;
+  gap: 28px;
   align-items: start;
 }
 
@@ -620,175 +621,179 @@ section {
 
 .store-map {
   position: relative;
-  min-height: 250px;
+  aspect-ratio: 561 / 355;
+  min-height: 300px;
   overflow: hidden;
   border: 1px solid rgba(47, 143, 138, 0.2);
   border-radius: 8px;
-  background:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.3) 1px, transparent 1px) 0 0 / 38px 38px,
-    linear-gradient(rgba(255, 255, 255, 0.3) 1px, transparent 1px) 0 0 / 38px 38px,
-    linear-gradient(135deg, #e5f3ea 0%, #f8efe0 48%, #dceef0 100%);
+  background: #eef4f6;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.72);
 }
 
 .store-map::before {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at 18% 28%, rgba(47, 143, 138, 0.16) 0 9%, transparent 10%),
-    radial-gradient(circle at 83% 18%, rgba(242, 122, 99, 0.14) 0 8%, transparent 9%),
-    radial-gradient(circle at 82% 78%, rgba(47, 143, 138, 0.14) 0 11%, transparent 12%);
-}
-
-.map-road {
-  position: absolute;
-  border-radius: 999px;
-  background: #fffdf8;
-  box-shadow:
-    inset 0 0 0 2px rgba(217, 229, 228, 0.82),
-    0 10px 22px rgba(23, 50, 58, 0.08);
-}
-
-.main-road {
-  width: 118%;
-  height: 42px;
-  left: -8%;
-  top: 46%;
-  transform: rotate(-13deg);
-}
-
-.side-road {
-  width: 42px;
-  height: 122%;
-  left: 55%;
-  top: -10%;
-  transform: rotate(18deg);
-}
-
-.cross-road {
-  width: 72%;
-  height: 30px;
-  right: -18%;
-  top: 26%;
-  transform: rotate(31deg);
-}
-
-.map-label {
-  position: absolute;
   z-index: 1;
-  padding: 6px 9px;
-  border: 1px solid rgba(47, 143, 138, 0.18);
-  border-radius: 8px;
-  color: var(--teal-dark);
-  background: rgba(255, 255, 255, 0.78);
-  font-size: 12px;
-  font-weight: 900;
-  box-shadow: 0 8px 18px rgba(23, 50, 58, 0.08);
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 72%, rgba(255, 255, 255, 0.2));
 }
 
-.map-label.park {
-  left: 24px;
-  top: 26px;
+.store-map-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.map-label.metro {
-  right: 30px;
-  top: 38px;
+.map-name-mask {
+  position: absolute;
+  z-index: 2;
+  left: 42%;
+  top: 47%;
+  width: 82px;
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(239, 245, 246, 0.92);
+  filter: blur(0.2px);
 }
 
-.map-label.parking {
-  right: 24px;
-  bottom: 26px;
+.map-shop-name {
+  position: absolute;
+  z-index: 3;
+  left: 44%;
+  top: 48.8%;
+  color: #50666f;
+  font-size: clamp(12px, 1.4vw, 15px);
+  font-weight: 800;
+  white-space: nowrap;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.82);
 }
 
 .shop-pin {
   position: absolute;
-  z-index: 2;
-  left: 50%;
-  top: 50%;
+  z-index: 4;
+  left: 49%;
+  top: 58%;
   display: grid;
   justify-items: center;
-  gap: 8px;
-  transform: translate(-50%, -54%);
+  gap: 7px;
+  transform: translate(-50%, -50%);
 }
 
 .shop-pin::after {
   content: "";
-  width: 28px;
-  height: 12px;
+  width: 38px;
+  height: 14px;
   border-radius: 50%;
   background: rgba(23, 50, 58, 0.18);
   filter: blur(1px);
+  order: 3;
 }
 
 .shop-pin b {
-  padding: 6px 10px;
-  border-radius: 8px;
-  color: var(--white);
-  background: var(--teal-dark);
-  font-size: 13px;
-  line-height: 1;
-  box-shadow: 0 10px 22px rgba(23, 50, 58, 0.2);
-}
-
-.shop-icon {
-  position: relative;
-  width: 84px;
-  height: 78px;
-  filter: drop-shadow(0 14px 20px rgba(23, 50, 58, 0.18));
-}
-
-.shop-roof {
-  position: absolute;
-  left: 7px;
-  top: 0;
-  width: 70px;
-  height: 38px;
-  border: 3px solid var(--ink);
-  border-bottom: 0;
-  border-radius: 8px 8px 4px 4px;
-  background: var(--coral);
-  transform: skewX(-9deg);
-}
-
-.shop-face {
-  position: absolute;
-  left: 12px;
-  bottom: 0;
-  width: 60px;
-  height: 52px;
-  display: grid;
-  place-items: center;
-  border: 3px solid var(--ink);
-  border-radius: 8px;
-  background: #fffaf4;
-}
-
-.shop-awning {
-  position: absolute;
-  top: 7px;
-  left: 8px;
-  right: 8px;
-  height: 9px;
+  padding: 8px 12px;
   border-radius: 999px;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--teal) 0 10px,
-    #ffffff 10px 20px
-  );
+  color: var(--white);
+  background: rgba(23, 50, 58, 0.86);
+  font-size: 14px;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 12px 24px rgba(23, 50, 58, 0.22);
 }
 
-.shop-paw {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  margin-top: 14px;
+.pet-marker {
+  position: relative;
+  width: 56px;
+  height: 58px;
+  border-radius: 50% 50% 46% 46%;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 4px #f27a63,
+    0 10px 18px rgba(23, 50, 58, 0.2);
+}
+
+.pet-marker::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -15px;
+  width: 20px;
+  height: 20px;
+  background: #f27a63;
+  transform: translateX(-50%) rotate(45deg);
+  z-index: -1;
+}
+
+.pet-ear {
+  position: absolute;
+  top: -12px;
+  width: 23px;
+  height: 28px;
+  border: 4px solid #f27a63;
+  border-radius: 70% 70% 45% 45%;
+  background: #ffe2da;
+}
+
+.pet-ear.left {
+  left: 4px;
+  transform: rotate(-24deg);
+}
+
+.pet-ear.right {
+  right: 4px;
+  transform: rotate(24deg);
+}
+
+.pet-face {
+  position: absolute;
+  inset: 0;
+}
+
+.pet-eye {
+  position: absolute;
+  top: 23px;
+  width: 6px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ink);
+}
+
+.pet-eye.left {
+  left: 17px;
+}
+
+.pet-eye.right {
+  right: 17px;
+}
+
+.pet-nose {
+  position: absolute;
+  left: 50%;
+  top: 34px;
+  width: 10px;
+  height: 8px;
   border-radius: 50%;
-  color: var(--white);
-  background: var(--teal);
-  font-size: 15px;
-  font-weight: 900;
+  background: #17323a;
+  transform: translateX(-50%);
+}
+
+.pet-nose::before,
+.pet-nose::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  width: 10px;
+  height: 6px;
+  border-bottom: 2px solid #17323a;
+  border-radius: 50%;
+}
+
+.pet-nose::before {
+  right: 4px;
+}
+
+.pet-nose::after {
+  left: 4px;
 }
 
 .store-address {
